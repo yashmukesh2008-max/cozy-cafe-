@@ -14,6 +14,10 @@ const mongoose = require("mongoose");
 mongoose.connect("mongodb+srv://yash_sharma:yash%402008@restaurent.i4kjj0i.mongodb.net/restaurantDB")
 .then(()=>console.log("MongoDB Connected"))
 .catch(err=>console.log(err));
+app.get("/", (req, res) => {
+    res.send("Backend is running");
+});
+
 app.post('/reserve', (req, res) => {
     const { name, email, phone, date, time, guests } = req.body;
 
@@ -36,3 +40,4 @@ app.listen(PORT, () => {
     console.log(`Backend server running on port ${PORT}`);
 
 });
+

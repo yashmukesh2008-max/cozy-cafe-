@@ -3,7 +3,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;;
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -33,5 +33,6 @@ app.post('/reserve', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Backend server running at http://localhost:3000`);
+    console.log(`Backend server running on port ${PORT}`);
+
 });
